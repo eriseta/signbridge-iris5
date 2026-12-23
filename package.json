@@ -1,0 +1,1 @@
+{"description":"SignBridge — ASL meeting notes, powered by the Sign-Speak IRIS 5 API","engines":{"node":">=20"},"name":"signbridge","private":true,"scripts":{"start":"node server.mjs","test":"node test/server.test.mjs"},"type":"module","version":"1.0.0"}

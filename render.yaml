@@ -1,0 +1,18 @@
+# Render Blueprint — free web service, no credit card.
+# The API key is entered by hand in the Render dashboard (sync: false),
+# never committed to this repository.
+services:
+  - type: web
+    name: signbridge
+    runtime: node
+    plan: free
+    buildCommand: npm install --ignore-scripts
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: SIGN_SPEAK_API_KEY
+        sync: false
+      - key: SIGN_SPEAK_MODEL
+        value: iris.5.view
+      - key: RATE_LIMIT_PER_HOUR
+        value: "12"

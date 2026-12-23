@@ -1,0 +1,20 @@
+const $=id=>document.getElementById(id);let stream,chunks=[],recorder,notes=[];
+fetch('/api/health').then(r=>r.json()).then(h=>{$('status').textContent=h.mock?'⚠️ Mock mode (UI test only — not live API)':h.live_api_configured?`✅ Live Sign-Speak API configured (${h.model})`:'⚠️ Server has no API key yet — recognition will fail until SIGN_SPEAK_API_KEY is set.'}).catch(()=>$('status').textContent='Server unreachable.');
+$('cam').onclick=async()=>{stream=await navigator.mediaDevices.getUserMedia({video:{width:1280,height:720},audio:false});$('preview').srcObject=stream;$('rec').disabled=false;$('cam').disabled=true};
+$('rec').onclick=()=>{chunks=[];recorder=new MediaRecorder(stream);recorder.ondataavailable=e=>chunks.push(e.data);recorder.onstop=()=>send(new Blob(chunks,{type:recorder.mimeType}));recorder.start();$('rec').disabled=true;$('stop').disabled=false};
+$('stop').onclick=()=>{recorder.stop();$('stop').disabled=true;$('rec').disabled=false};
+$('file').onchange=e=>e.target.files[0]&&send(e.target.files[0]);
+async function send(blob){$('empty').textContent='Transcribing with IRIS 5…';
+ const payload=await new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.readAsDataURL(blob)});
+ try{const res=await fetch('/api/recognize',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({payload,content_type:blob.type||'video/mp4',file_name:blob.name||'clip.mp4'})});
+ const data=await res.json();if(!res.ok)throw new Error(data.error||res.status);
+ if(!data.regions.length)throw new Error('API returned no transcript regions.');
+ data.regions.forEach(r=>{notes.push(r);const li=document.createElement('li');li.textContent=r.text;
+  const m=document.createElement('div');m.className='meta';m.textContent=[r.start!=null?`${r.start.toFixed(1)}–${r.end?.toFixed(1)}s`:null,r.confidence!=null?`confidence ${(r.confidence*100).toFixed(0)}%`:null,data.mock?'MOCK':data.model].filter(Boolean).join(' · ');
+  li.append(m);$('transcript').append(li)});$('empty').remove();
+ }catch(e){$('empty').textContent='⚠️ '+e.message}}
+const md=()=> '# SignBridge meeting notes\n\n'+notes.map(r=>`- ${r.text}`).join('\n')+'\n';
+$('copy').onclick=()=>navigator.clipboard.writeText(md());
+$('download').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([md()],{type:'text/markdown'}));a.download='signbridge-notes.md';a.click()};
+let size=1.35;$('bigger').onclick=()=>document.documentElement.style.setProperty('--ts',(size+=.2)+'rem');
+$('contrast').onclick=()=>document.body.classList.toggle('hc');

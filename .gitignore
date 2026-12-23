@@ -1,0 +1,8 @@
+node_modules/
+.env
+*.key
+api-key
+.DS_Store
+demo-video/*.mp4
+demo-video/scene*.png
+demo-video/frame-check.png

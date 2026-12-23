@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SignBridge — ASL meeting notes</title><link rel="stylesheet" href="style.css"></head>
+<body><header><h1>SignBridge</h1><p>Sign in ASL. Leave with readable meeting notes — powered by Sign-Speak IRIS 5.</p>
+<p id="status" role="status">Checking API configuration…</p></header>
+<main>
+<section aria-labelledby="cap"><h2 id="cap">1. Capture signing</h2>
+<video id="preview" autoplay muted playsinline aria-label="Camera preview"></video>
+<div class="row"><button id="cam">Start camera</button><button id="rec" disabled>● Record</button><button id="stop" disabled>■ Stop &amp; transcribe</button></div>
+<label class="upload">Or upload an ASL video <input id="file" type="file" accept="video/*"></label>
+<p class="hint">Tip from Sign-Speak: landscape video, signer centred, natural conversational speed, 1–2 sentences first.</p></section>
+<section aria-labelledby="notes"><h2 id="notes">2. Meeting notes</h2>
+<div class="row"><button id="bigger">A+ Larger text</button><button id="contrast">High contrast</button><button id="copy">Copy notes</button><button id="download">Download .md</button></div>
+<ol id="transcript" aria-live="polite"></ol><p id="empty">No transcript yet. Record or upload a short signed clip.</p></section>
+</main><footer>Prototype for the IRIS 5 Hackathon. Video is sent only to the Sign-Speak recognition API via this app's server; nothing is stored by SignBridge.</footer>
+<script src="app.js"></script></body></html>
