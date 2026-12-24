@@ -46,6 +46,6 @@ transcribe. Stays available through the judging period (to 5 Jan 2027).
 [VIDEO LINK]
 
 ## Technical verification
-Public repository: [REPO LINK] — full source, run/test instructions, and
+Public repository: https://github.com/eriseta/signbridge-iris5 — full source, run/test instructions, and
 the API integration. SignBridge's API usage is also visible in Sign-Speak's
 own records under the entrant's account.
